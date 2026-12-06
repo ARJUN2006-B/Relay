@@ -1,0 +1,13 @@
+spring:
+  flyway:
+    enabled: true
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+logging:
+  level:
+    com.relay.backend: INFO

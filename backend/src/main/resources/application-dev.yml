@@ -1,0 +1,10 @@
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+
+logging:
+  level:
+    com.relay.backend: DEBUG
+    org.springframework.security: INFO

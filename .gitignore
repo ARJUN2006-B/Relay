@@ -1,6 +1,11 @@
 backend/target/
 !.mvn/wrapper/maven-wrapper.jar
 
+### Secrets / Env ###
+.env
+.env.*
+!.env.example
+
 ### IDE / OS ###
 .idea/
 *.iml
