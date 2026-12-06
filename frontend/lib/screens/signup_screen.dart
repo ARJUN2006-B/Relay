@@ -41,7 +41,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     super.dispose();
   }
 
-  void _handleSignUp() {
+  Future<void> _handleSignUp() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     final user = User(
@@ -59,7 +59,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           : null,
     );
 
-    final error = ref.read(authProvider.notifier).signUp(user);
+    final error = await ref.read(authProvider.notifier).signUp(user);
     if (!mounted) return;
 
     if (error != null) {

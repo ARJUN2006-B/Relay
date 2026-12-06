@@ -52,6 +52,7 @@ class _DriverTrackingScreenState extends ConsumerState<DriverTrackingScreen> {
     ref.read(routesProvider.notifier).updateCheckpoint(
           vehiclePlate: vehiclePlate,
           updatedCheckpoint: updated,
+          trackingUpdate: true,
         );
   }
 

@@ -40,10 +40,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     super.dispose();
   }
 
-  void _handleUpdate() {
+  Future<void> _handleUpdate() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final error = ref.read(authProvider.notifier).updateCurrentUser(
+    final error = await ref.read(authProvider.notifier).updateCurrentUser(
           username: _usernameController.text,
           phone: _phoneController.text,
           email: _emailController.text,
@@ -61,8 +61,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
-  void _handleLogout() {
-    ref.read(authProvider.notifier).logout();
+  Future<void> _handleLogout() async {
+    await ref.read(authProvider.notifier).logout();
     if (mounted) {
       context.go(AppRoutes.login);
     }

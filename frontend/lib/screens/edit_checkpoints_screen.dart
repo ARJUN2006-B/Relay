@@ -55,7 +55,7 @@ class _EditCheckpointsScreenState
     );
   }
 
-  void _saveCheckpoint(String vehiclePlate, Checkpoint cp) {
+  Future<void> _saveCheckpoint(String vehiclePlate, Checkpoint cp) async {
     final nextPlace = _controllerFor(cp).text.trim();
     if (nextPlace.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -74,21 +74,23 @@ class _EditCheckpointsScreenState
       clearEstimatedTime: nextTime == null,
     );
 
-    ref.read(routesProvider.notifier).updateCheckpoint(
+    await ref.read(routesProvider.notifier).updateCheckpoint(
           vehiclePlate: vehiclePlate,
           updatedCheckpoint: updated,
         );
+    if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Updated "${updated.placeName}".')),
     );
   }
 
-  void _deleteCheckpoint(String vehiclePlate, Checkpoint cp) {
-    ref.read(routesProvider.notifier).deleteCheckpoint(
+  Future<void> _deleteCheckpoint(String vehiclePlate, Checkpoint cp) async {
+    await ref.read(routesProvider.notifier).deleteCheckpoint(
           vehiclePlate: vehiclePlate,
           checkpointId: cp.id,
         );
+    if (!mounted) return;
 
     _placeControllers.remove(cp.id)?.dispose();
     _estimatedTimes.remove(cp.id);

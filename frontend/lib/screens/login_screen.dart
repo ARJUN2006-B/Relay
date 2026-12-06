@@ -52,10 +52,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final error = ref.read(authProvider.notifier).login(
+    final error = await ref.read(authProvider.notifier).login(
           username: _usernameController.text.trim(),
           password: _passwordController.text,
           expectedRole: _roleManuallySelected ? _selectedRole : null,

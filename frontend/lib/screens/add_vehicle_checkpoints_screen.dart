@@ -95,7 +95,7 @@ class _AddVehicleCheckpointsScreenState
     );
   }
 
-  void _handleCreate() {
+  Future<void> _handleCreate() async {
     final vehiclePlate = _vehiclePlateController.text.trim();
     if (vehiclePlate.isEmpty) {
       _showError('Please enter a vehicle plate.');
@@ -137,7 +137,8 @@ class _AddVehicleCheckpointsScreenState
       checkpoints: checkpoints,
     );
 
-    ref.read(routesProvider.notifier).addRoute(route);
+    await ref.read(routesProvider.notifier).addRoute(route);
+    if (!mounted) return;
     context.pushReplacement(AppRoutes.managerTracking);
   }
 
